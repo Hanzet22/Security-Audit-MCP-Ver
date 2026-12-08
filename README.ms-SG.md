@@ -10,7 +10,7 @@ Pelaksanaan bebas yang diilhamkan oleh aliran kerja [Cloudflare Security Audit S
 
 ## Status
 
-**Versi 0.3.1 — RELEASED.** Rujuk [CHANGELOG.md](./CHANGELOG.md) untuk nota keluaran dan [SETUP.md](./SETUP.md) bagi panduan pemasangan serta konfigurasi klien MCP.
+**Versi 0.4.0 — BELUM DITERBITKAN.** Rujuk [CHANGELOG.md](./CHANGELOG.md) untuk nota keluaran dan [SETUP.md](./SETUP.md) bagi panduan pemasangan serta konfigurasi klien MCP.
 
 Pelayan ini menyediakan 18 MCP tools untuk reconnaissance repositori, perancangan liputan, semakan kod sumber, pengesahan dapatan, verifikasi bebas, kontrak orkestrasi dan penjanaan laporan. Ia menyediakan komponen aliran kerja, bukannya ejen audit autonomi.
 
@@ -37,7 +37,7 @@ npm test
 npm run build
 ```
 
-Entry point STDIO untuk penggunaan produksi ialah `dist/stdio.js`. Buat masa ini, pelayan hanya menyokong **transport STDIO setempat**; ia belum menyediakan endpoint HTTP, URL MCP jauh, aliran OAuth atau perkhidmatan hosted.
+Entry point pengeluaran ialah `dist/stdio.js` (STDIO setempat) dan `dist/http.js` (Streamable HTTP). STDIO melayani klien MCP setempat; Streamable HTTP membolehkan mana-mana ejen AI yang serasi dengan MCP untuk bersambung melalui HTTP dengan pengesahan bearer token pilihan. Pelayan ini tidak menyediakan aliran OAuth atau perkhidmatan hosted.
 
 ## Konfigurasi klien MCP
 
@@ -99,6 +99,10 @@ Bagi klien yang menggunakan format konfigurasi MCP VS Code, cipta fail `.vscode/
   }
 }
 ```
+
+### Streamable HTTP (mana-mana ejen AI yang serasi MCP)
+
+Selepas bina, jalankan pelayan HTTP dengan `node /absolute/path/to/Security-Audit-MCP-Ver/dist/http.js`. Pelayan mendengar di `http://127.0.0.1:8080/mcp` secara lalai, boleh dikonfigur melalui `MCP_HTTP_HOST`, `MCP_HTTP_PORT`, dan `MCP_HTTP_BEARER_TOKEN` pilihan. Rujuk [SETUP.md](./SETUP.md) bagi panduan konfigurasi dan keselamatan penuh.
 
 Format konfigurasi mungkin berbeza mengikut klien. Semak dokumentasi MCP rasmi klien sekiranya skemanya berubah.
 

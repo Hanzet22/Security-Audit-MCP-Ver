@@ -2,6 +2,21 @@
 
 All notable project changes are documented here.
 
+## [0.4.0] - Unreleased
+
+### Added
+- Streamable HTTP transport (`src/http.ts`, entry point `dist/http.js`) so any MCP-compatible AI agent can connect over HTTP: stateless endpoint at `/mcp`, root transport-metadata endpoint, DNS-rebinding protection, loopback binding by default, and optional bearer-token authentication via `MCP_HTTP_BEARER_TOKEN`.
+- `npm run dev:http` and `npm run start:http` scripts for the HTTP transport.
+- Integration tests covering HTTP tool discovery, tool calls, bearer-token enforcement, 404 routing, and root metadata.
+
+### Changed
+- Bump the package version to 0.4.0 and keep `package-lock.json` in sync.
+- Bump the transitive dev dependency `cross-spawn` to 7.1.2, resolving the Critical advisory GHSA-ghv9-86vm-4v8m reported by OSV-Scanner.
+- Update READMEs and `SETUP.md` to document both transports, HTTP client configuration, and HTTP security guidance.
+
+### Security and integrity
+- Restore the missing vendored upstream file `vendor/cloudflare-security-audit-skill/VALIDATION-AND-REPORTING.md` verbatim from upstream commit `c1c8a8c1471069fb0e188eeaff69b8e8db6564a8`; the full vendored skill now matches the pinned upstream commit byte-for-byte (verified against upstream blob hashes).
+
 ## [0.3.1] - 2026-11-04 — RELEASED
 
 ### Added

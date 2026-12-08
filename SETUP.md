@@ -1,6 +1,6 @@
 # Setup Guide
 
-This guide covers installing Security-Audit-MCP-Ver and connecting it to MCP-compatible clients. The server currently uses **local STDIO transport**.
+This guide covers installing Security-Audit-MCP-Ver and connecting it to MCP-compatible clients. The server supports two transports: **local STDIO** and **Streamable HTTP**.
 
 ## Requirements
 
@@ -17,7 +17,7 @@ npm ci
 npm run build
 ```
 
-The compiled server entry point is `dist/stdio.js`. Keep the repository directory on your device; the MCP client launches this file directly.
+The compiled server entry points are `dist/stdio.js` and `dist/http.js`. Keep the repository directory on your device; the MCP client launches these files directly or connects to the HTTP endpoint.
 
 Find the absolute path to the cloned repository. Examples:
 
@@ -87,6 +87,58 @@ For VS Code MCP support, add the following to `.vscode/mcp.json`:
 
 Other MCP clients may use a different configuration schema. Follow the client's current MCP documentation.
 
+### Streamable HTTP (any MCP-compatible agent)
+
+The Streamable HTTP transport serves the same 18 tools to any MCP-compatible AI agent over HTTP, including remote or sandboxed agents that cannot spawn local processes.
+
+Start the server after building:
+
+```bash
+node /absolute/path/to/Security-Audit-MCP-Ver/dist/http.js
+```
+
+The MCP endpoint is `http://127.0.0.1:8080/mcp`. Configuration is read from environment variables:
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `MCP_HTTP_HOST` | `127.0.0.1` | Bind address. Keep loopback unless you must expose the server. |
+| `MCP_HTTP_PORT` | `8080` | TCP port. |
+| `MCP_HTTP_BEARER_TOKEN` | unset | When set, every request must send `Authorization: Bearer <token>`. |
+| `GITHUB_TOKEN` | unset | Optional read-only GitHub token, same as STDIO. |
+
+Example with a bearer token:
+
+```bash
+MCP_HTTP_HOST=127.0.0.1 MCP_HTTP_PORT=8080 MCP_HTTP_BEARER_TOKEN=CHANGE_ME \\
+  node /absolute/path/to/Security-Audit-MCP-Ver/dist/http.js
+```
+
+Register it in an HTTP-capable client. Claude Code example:
+
+```bash
+claude mcp add --transport http --scope user security-audit-mcp-ver http://127.0.0.1:8080/mcp
+claude mcp list
+```
+
+Cursor example (`.cursor/mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "security-audit-mcp-ver": {
+      "url": "http://127.0.0.1:8080/mcp"
+    }
+  }
+}
+```
+
+Security notes:
+
+- The server binds to loopback by default and enables DNS-rebinding protection for the configured host and port.
+- Requests to unknown paths are rejected; the MCP endpoint is `/mcp` and the root path reports transport metadata.
+- If you bind beyond loopback, always set `MCP_HTTP_BEARER_TOKEN` and keep the deployment inside a trusted network. The server enforces read-only behavior regardless of transport.
+- Do not expose the server to the public internet; this project ships no OAuth flow or hosted service.
+
 ## 3. Optional GitHub token
 
 Public repositories can be inspected without a token, subject to GitHub's unauthenticated API limits. For private repositories or higher API limits, configure `GITHUB_TOKEN` in the MCP server environment.
@@ -118,6 +170,7 @@ For clients supporting an `env` field, the configuration shape is:
 
 - Run `claude mcp list` or `codex mcp list`, as applicable.
 - Use the client's MCP status view to confirm the server is connected.
+- For the HTTP transport, request the root endpoint and confirm it returns transport metadata: `curl -s http://127.0.0.1:8080/` (name `security-audit-mcp-ver`, transport `streamable-http`, endpoint `/mcp`).
 - Confirm the client can discover the server's tools.
 
 If the server does not start, check that Node.js 22+ is installed (Node.js 21 and older are rejected), `npm run build` completed successfully, the configured absolute path is correct, and the client can find `node`.
