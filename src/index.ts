@@ -346,7 +346,7 @@ const HunterResultSchema = z.strictObject({
 export function createServer(): McpServer {
   const server = new McpServer({
     name: "security-audit-mcp-ver",
-    version: "0.3.0"
+    version: "0.4.0"
   });
 
   server.registerTool("repository_inspect", {

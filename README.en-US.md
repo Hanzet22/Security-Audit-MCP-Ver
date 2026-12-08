@@ -10,7 +10,7 @@ Independent implementation inspired by the workflow in [Cloudflare Security Audi
 
 ## Status
 
-**Version 0.3.1 — RELEASED.** See [CHANGELOG.md](./CHANGELOG.md) for release notes and [SETUP.md](./SETUP.md) for installation and MCP client configuration.
+**Version 0.4.0 — UNRELEASED.** See [CHANGELOG.md](./CHANGELOG.md) for release notes and [SETUP.md](./SETUP.md) for installation and MCP client configuration.
 
 The server exposes 18 MCP tools covering repository reconnaissance, coverage planning, source review, findings validation, independent verification, orchestration contracts and report generation. It provides workflow primitives, not an autonomous audit agent.
 
@@ -37,7 +37,7 @@ npm test
 npm run build
 ```
 
-The production STDIO entry point is `dist/stdio.js`. The server currently supports **local STDIO only**; it does not provide an HTTP endpoint, remote MCP URL, OAuth flow or hosted service.
+The production entry points are `dist/stdio.js` (local STDIO) and `dist/http.js` (Streamable HTTP). STDIO serves local MCP clients; Streamable HTTP lets any MCP-compatible AI agent connect over HTTP with optional bearer-token authentication. The server does not provide an OAuth flow or hosted service.
 
 ## Configure an MCP client
 
@@ -99,6 +99,10 @@ For clients that use the VS Code MCP configuration format, create `.vscode/mcp.j
   }
 }
 ```
+
+### Streamable HTTP (any MCP-compatible agent)
+
+After building, start the HTTP server with `node /absolute/path/to/Security-Audit-MCP-Ver/dist/http.js`. It listens on `http://127.0.0.1:8080/mcp` by default, configurable via `MCP_HTTP_HOST`, `MCP_HTTP_PORT` and an optional `MCP_HTTP_BEARER_TOKEN`. See [SETUP.md](./SETUP.md) for full configuration and security guidance.
 
 Client configuration formats can differ. Consult the client's current MCP documentation if its schema changes.
 

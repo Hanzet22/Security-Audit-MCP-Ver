@@ -10,7 +10,7 @@ Implementasi independen yang terinspirasi oleh alur kerja [Cloudflare Security A
 
 ## Status
 
-**Versi 0.3.1 — RELEASED.** Lihat [CHANGELOG.md](./CHANGELOG.md) untuk catatan perubahan dan [SETUP.md](./SETUP.md) untuk panduan instalasi serta konfigurasi klien MCP.
+**Versi 0.4.0 — BELUM RILIS.** Lihat [CHANGELOG.md](./CHANGELOG.md) untuk catatan perubahan dan [SETUP.md](./SETUP.md) untuk panduan instalasi serta konfigurasi klien MCP.
 
 Server menyediakan 18 MCP tools untuk reconnaissance repositori, perencanaan cakupan, peninjauan kode sumber, validasi temuan, verifikasi independen, kontrak orkestrasi, dan pembuatan laporan. Ini adalah kumpulan primitive alur kerja, bukan agen audit otonom.
 
@@ -37,7 +37,7 @@ npm test
 npm run build
 ```
 
-Entry point STDIO untuk produksi adalah `dist/stdio.js`. Saat ini server hanya mendukung **transport STDIO lokal**; belum menyediakan endpoint HTTP, URL MCP jarak jauh, OAuth, atau layanan hosted.
+Entry point produksi adalah `dist/stdio.js` (STDIO lokal) dan `dist/http.js` (Streamable HTTP). STDIO melayani klien MCP lokal; Streamable HTTP memungkinkan agen AI apa pun yang kompatibel dengan MCP terhubung lewat HTTP dengan autentikasi bearer token opsional. Server ini tidak menyediakan alur OAuth atau layanan hosted.
 
 ## Konfigurasi klien MCP
 
@@ -99,6 +99,10 @@ Untuk klien yang menggunakan format konfigurasi MCP VS Code, buat file `.vscode/
   }
 }
 ```
+
+### Streamable HTTP (agen AI apa pun yang kompatibel MCP)
+
+Setelah build, jalankan server HTTP dengan `node /absolute/path/to/Security-Audit-MCP-Ver/dist/http.js`. Server mendengarkan di `http://127.0.0.1:8080/mcp` secara bawaan, dapat dikonfigurasi lewat `MCP_HTTP_HOST`, `MCP_HTTP_PORT`, dan `MCP_HTTP_BEARER_TOKEN` opsional. Lihat [SETUP.md](./SETUP.md) untuk panduan konfigurasi dan keamanan lengkap.
 
 Format konfigurasi dapat berbeda antar klien. Periksa dokumentasi MCP resmi klien jika formatnya berubah.
 
