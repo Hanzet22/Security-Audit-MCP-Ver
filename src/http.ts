@@ -120,7 +120,8 @@ export function createHttpListener(options: HttpListenerOptions = {}): Server {
         const webResponse = await transport.handleRequest(requestToWebRequest(request, port));
         await respondWithWebResponse(webResponse, response);
       } catch (error) {
-        writeJsonError(response, 500, { error: error instanceof Error ? error.message : String(error) });
+        console.error("Security-Audit-MCP-Ver HTTP request error:", error);
+        writeJsonError(response, 500, { error: "Internal server error." });
       }
     })();
   });
