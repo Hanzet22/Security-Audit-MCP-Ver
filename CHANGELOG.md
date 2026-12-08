@@ -2,7 +2,12 @@
 
 All notable project changes are documented here.
 
-## [0.4.0] - Unreleased
+## [0.5.0] - Unreleased
+
+### Changed
+- Raise Tool Definition Quality: every tool now ships an MCP `title` and full annotations (`readOnlyHint`, `destructiveHint`, `idempotentHint`, `openWorldHint`), expanded multi-sentence descriptions (purpose, when to use, limits, error behavior), and per-field `.describe()` documentation for all input schemas, including the shared worker-task, orchestration-state and hunter-result schemas.
+
+## [0.4.0] - 2026-12-09 — RELEASED
 
 ### Added
 - Streamable HTTP transport (`src/http.ts`, entry point `dist/http.js`) so any MCP-compatible AI agent can connect over HTTP: stateless endpoint at `/mcp`, root transport-metadata endpoint, DNS-rebinding protection, loopback binding by default, and optional bearer-token authentication via `MCP_HTTP_BEARER_TOKEN`.

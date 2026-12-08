@@ -10,7 +10,7 @@ Independent implementation inspired by the workflow in [Cloudflare Security Audi
 
 ## Status
 
-**Version 0.4.0 — UNRELEASED.** See [CHANGELOG.md](./CHANGELOG.md) for release notes and [SETUP.md](./SETUP.md) for installation and MCP client configuration.
+**Version 0.5.0 — UNRELEASED.** See [CHANGELOG.md](./CHANGELOG.md) for release notes and [SETUP.md](./SETUP.md) for installation and MCP client configuration.
 
 The server exposes 18 MCP tools covering repository reconnaissance, coverage planning, source review, findings validation, independent verification, orchestration contracts and report generation. It provides workflow primitives, not an autonomous audit agent.
 
