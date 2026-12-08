@@ -1,8 +1,11 @@
 # Security-Audit-MCP-Ver
 
+[![Security Audit MCP MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/Hanzet22/Security-Audit-MCP-Ver/badges/card.svg)](https://glama.ai/mcp/servers/Hanzet22/Security-Audit-MCP-Ver)
+[![Security Audit MCP MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/Hanzet22/Security-Audit-MCP-Ver/badges/score.svg)](https://glama.ai/mcp/servers/Hanzet22/Security-Audit-MCP-Ver)
+
 **Language:** English (EU) · [English (US)](./README.en-US.md) · [Bahasa Indonesia](./README.id.md) · [Malay (Singapore)](./README.ms-SG.md)
 
-**Setup guide:** [SETUP.md](./SETUP.md)
+**Setup guide:** [SETUP.md](./SETUP.md) · **Listing:** [Glama](https://glama.ai/mcp/servers/Hanzet22/Security-Audit-MCP-Ver) · **Releases:** [CHANGELOG.md](./CHANGELOG.md)
 
 Read-only, evidence-led source-code security audit tools exposed through the Model Context Protocol (MCP).
 
@@ -190,6 +193,11 @@ npm run build
 ```
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md), [SECURITY.md](./SECURITY.md), [CHANGELOG.md](./CHANGELOG.md) and [RELEASE_CHECKLIST.md](./RELEASE_CHECKLIST.md).
+
+## Credits
+
+- **[Hanzet22](https://github.com/Hanzet22)** — creator and maintainer.
+- **[Vibe](https://mistral.ai)** — agentic coding assistant by Mistral AI; co-authored releases 0.4.0–0.5.0 (Streamable HTTP transport, tool definition quality, CI and release automation).
 
 ## Licence
 
