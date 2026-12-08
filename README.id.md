@@ -10,7 +10,7 @@ Implementasi independen yang terinspirasi oleh alur kerja [Cloudflare Security A
 
 ## Status
 
-**Versi 0.4.0 — BELUM RILIS.** Lihat [CHANGELOG.md](./CHANGELOG.md) untuk catatan perubahan dan [SETUP.md](./SETUP.md) untuk panduan instalasi serta konfigurasi klien MCP.
+**Versi 0.5.0 — BELUM RILIS.** Lihat [CHANGELOG.md](./CHANGELOG.md) untuk catatan perubahan dan [SETUP.md](./SETUP.md) untuk panduan instalasi serta konfigurasi klien MCP.
 
 Server menyediakan 18 MCP tools untuk reconnaissance repositori, perencanaan cakupan, peninjauan kode sumber, validasi temuan, verifikasi independen, kontrak orkestrasi, dan pembuatan laporan. Ini adalah kumpulan primitive alur kerja, bukan agen audit otonom.
 

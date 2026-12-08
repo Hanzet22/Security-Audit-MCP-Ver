@@ -10,7 +10,7 @@ Pelaksanaan bebas yang diilhamkan oleh aliran kerja [Cloudflare Security Audit S
 
 ## Status
 
-**Versi 0.4.0 — BELUM DITERBITKAN.** Rujuk [CHANGELOG.md](./CHANGELOG.md) untuk nota keluaran dan [SETUP.md](./SETUP.md) bagi panduan pemasangan serta konfigurasi klien MCP.
+**Versi 0.5.0 — BELUM DITERBITKAN.** Rujuk [CHANGELOG.md](./CHANGELOG.md) untuk nota keluaran dan [SETUP.md](./SETUP.md) bagi panduan pemasangan serta konfigurasi klien MCP.
 
 Pelayan ini menyediakan 18 MCP tools untuk reconnaissance repositori, perancangan liputan, semakan kod sumber, pengesahan dapatan, verifikasi bebas, kontrak orkestrasi dan penjanaan laporan. Ia menyediakan komponen aliran kerja, bukannya ejen audit autonomi.
 
