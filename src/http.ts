@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { createHash, timingSafeEqual } from "node:crypto";
 import { createServer as createHttpServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import { Readable } from "node:stream";
 import { fileURLToPath } from "node:url";
@@ -61,6 +62,14 @@ function writeJsonError(response: ServerResponse, status: number, payload: Recor
   response.end(JSON.stringify(payload));
 }
 
+function isBearerAuthorized(request: IncomingMessage, bearerToken: string): boolean {
+  const provided = request.headers.authorization ?? "";
+  const expected = `Bearer ${bearerToken}`;
+  const providedDigest = createHash("sha256").update(provided, "utf8").digest();
+  const expectedDigest = createHash("sha256").update(expected, "utf8").digest();
+  return timingSafeEqual(providedDigest, expectedDigest);
+}
+
 export function createHttpListener(options: HttpListenerOptions = {}): Server {
   const host = options.host ?? DEFAULT_HOST;
   const port = options.port ?? DEFAULT_PORT;
@@ -99,7 +108,7 @@ export function createHttpListener(options: HttpListenerOptions = {}): Server {
         return;
       }
 
-      if (bearerToken !== undefined && request.headers.authorization !== `Bearer ${bearerToken}`) {
+      if (bearerToken !== undefined && !isBearerAuthorized(request, bearerToken)) {
         writeJsonError(response, 401, { error: "Missing or invalid bearer token." }, { "WWW-Authenticate": "Bearer" });
         return;
       }
